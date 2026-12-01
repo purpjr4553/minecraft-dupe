@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blockbox Sandbox</title>
+  <link rel="stylesheet" href="game.css">
+</head>
+<body>
+  <main class="game-shell">
+    <h1>Blockbox Sandbox</h1>
+    <p class="subtitle">Explore, mine materials, and build your inventory.</p>
+
+    <section class="world-panel" aria-label="Game world">
+      <div class="world-viewport">
+        <canvas id="world" width="800" height="420" tabindex="0" aria-label="3D game world. Move with W, A, S, D. Hold right-click and move the mouse to look around. Hold left-click while aiming at a block to mine it."></canvas>
+        <div class="inventory-hud" aria-label="Inventory">
+          <div id="inventory" class="inventory" aria-label="Inventory slots"></div>
+        </div>
+        <button id="reset-button" class="reset-button" type="button">Reset World</button>
+        <span class="aim-reticle" aria-hidden="true"></span>
+        <div id="mine-hud" class="mine-hud" hidden>
+          <span id="mine-label">Hold left-click on a block to mine</span>
+          <div class="mine-meter"><div id="mine-progress" class="mine-progress"></div></div>
+        </div>
+      </div>
+      <p id="game-error" class="game-error" role="alert" hidden></p>
+      <div class="world-help">
+        <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move</span>
+        <span><kbd>Space</kbd> jump</span>
+        <span>Hold right-click + move mouse to look, even while mining; <kbd>←</kbd><kbd>→</kbd> to turn</span>
+        <span><kbd>G</kbd> switch view: <strong id="view-mode">First person</strong></span>
+        <span>Hold left-click on a block to mine it</span>
+        <span>Select a hotbar item and press <kbd>F</kbd> to place it against the block you're aiming at</span>
+      </div>
+      <p id="game-message" class="game-message" aria-live="polite">Mine blocks for materials, select one in your hotbar, then press F to place it.</p>
+    </section>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>

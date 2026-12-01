@@ -1,0 +1,257 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  font-family: Inter, system-ui, sans-serif;
+  color: #f6f6f6;
+  background: #171a20;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    #171a20;
+  background-size: 32px 32px;
+}
+
+.game-shell {
+  width: min(1200px, calc(100% - 32px));
+  padding: 28px 0;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(28px, 6vw, 46px);
+  text-align: center;
+  letter-spacing: -1px;
+}
+
+.subtitle {
+  margin: 8px 0 24px;
+  color: #aeb5c2;
+  text-align: center;
+}
+
+.world-panel {
+  margin-bottom: 18px;
+  padding: 10px;
+  border: 3px solid #0d0f13;
+  border-radius: 8px;
+  background: #31343b;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+}
+
+.world-viewport {
+  position: relative;
+}
+
+#world {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 2px solid #171a20;
+  border-radius: 4px;
+  touch-action: none;
+  outline: none;
+}
+
+.aim-reticle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  background: rgba(18, 24, 21, 0.55);
+  box-shadow: 0 0 3px #111;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.mine-hud {
+  position: absolute;
+  top: calc(50% + 24px);
+  left: 50%;
+  width: min(220px, 70%);
+  display: grid;
+  gap: 5px;
+  color: #fff;
+  text-align: center;
+  font-size: 13px;
+  text-shadow: 1px 1px 2px #111;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.mine-hud[hidden] {
+  display: none;
+}
+
+.mine-meter {
+  height: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 4px;
+  background: rgba(15, 20, 15, 0.75);
+}
+
+.mine-progress {
+  width: 0;
+  height: 100%;
+  background: #d3a25c;
+  transition: width 50ms linear;
+}
+
+#world:focus-visible {
+  outline: 2px solid #7ee787;
+  outline-offset: 2px;
+}
+
+#world.looking {
+  cursor: grabbing;
+}
+
+.game-error {
+  margin: 8px 0 0;
+  color: #ff9b9b;
+  text-align: center;
+}
+
+.view-mode {
+  color: #aee7a2;
+  font-weight: 700;
+}
+
+.world-help {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 20px;
+  margin: 10px 0 4px;
+  color: #d3d8e0;
+  font-size: 13px;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 22px;
+  margin-right: 3px;
+  padding: 2px 5px;
+  border: 1px solid #717782;
+  border-radius: 3px;
+  background: #484b54;
+  color: #fff;
+  text-align: center;
+  font: inherit;
+  font-weight: 700;
+}
+
+.game-message {
+  min-height: 20px;
+  margin: 6px 0 0;
+  color: #aee7a2;
+  text-align: center;
+  font-size: 14px;
+}
+
+.inventory-hud {
+  position: absolute;
+  z-index: 4;
+  bottom: 10px;
+  left: 50%;
+  max-width: calc(100% - 16px);
+  padding: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 6px;
+  background: rgba(25, 27, 33, 0.76);
+  backdrop-filter: blur(3px);
+  transform: translateX(-50%);
+}
+
+.inventory {
+  display: grid;
+  grid-template-columns: repeat(9, 48px);
+  gap: 5px;
+  justify-content: start;
+}
+
+.slot {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border: 2px solid #101216;
+  border-radius: 3px;
+  background: rgba(74, 77, 86, 0.88);
+  box-shadow: inset 2px 2px 0 #656975, inset -2px -2px 0 #24272d;
+  cursor: pointer;
+  padding: 0;
+  color: white;
+  font-size: 26px;
+}
+
+.slot:hover,
+.slot.selected {
+  outline: 2px solid #7ee787;
+  background: rgba(85, 89, 99, 0.94);
+}
+
+.slot-count {
+  position: absolute;
+  right: 3px;
+  bottom: 1px;
+  font-size: 12px;
+  font-weight: 800;
+  text-shadow: 1px 1px 0 #000;
+}
+
+.reset-button {
+  position: absolute;
+  z-index: 4;
+  top: 10px;
+  right: 10px;
+  min-height: 30px;
+  padding: 4px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+  background: rgba(25, 27, 33, 0.76);
+  color: #fff;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.reset-button:hover {
+  background: rgba(55, 59, 68, 0.92);
+}
+
+@media (max-width: 650px) {
+  .inventory-hud {
+    width: calc(100% - 16px);
+    padding: 5px;
+  }
+
+  .inventory {
+    width: 100%;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    gap: 3px;
+  }
+
+  .slot {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    font-size: clamp(16px, 5vw, 26px);
+  }
+
+  .slot-count {
+    font-size: clamp(9px, 2.4vw, 12px);
+  }
+}
